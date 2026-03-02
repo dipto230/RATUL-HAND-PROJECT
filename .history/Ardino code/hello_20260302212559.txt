@@ -1,0 +1,50 @@
+#include <Servo.h>
+
+Servo base;
+Servo shoulder;
+
+int basePos = 90;
+int shoulderPos = 90;
+
+void setup()
+{
+  Serial.begin(9600);
+
+  base.attach(3);
+  shoulder.attach(5);
+
+  base.write(basePos);
+  shoulder.write(shoulderPos);
+}
+
+void loop()
+{
+  if (Serial.available())
+  {
+    String cmd = Serial.readStringUntil('\n');
+
+    if (cmd == "LEFT")
+    {
+      basePos += 5;
+      base.write(basePos);
+    }
+
+    if (cmd == "RIGHT")
+    {
+      basePos -= 5;
+      base.write(basePos);
+    }
+
+    if (cmd == "UP")
+    {
+      shoulderPos += 5;
+      shoulder.write(shoulderPos);
+    }
+
+    if (cmd == "DOWN")
+    {
+      shoulderPos -= 5;
+      shoulder.write(shoulderPos);
+    }
+  }
+}
